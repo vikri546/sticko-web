@@ -6,6 +6,16 @@ export const STICKO_LINKS = {
   whatsappChatbot: "https://wa.me/6285165569106?text=!menu",
 } as const;
 
+export const CREATOR_LINKS = {
+  instagramUrl: "https://www.instagram.com/ardnsyh3162",
+  facebookUrl: "https://www.facebook.com/ardnsyh3162",
+  tiktokUrl: "https://www.tiktok.com/@user.pkri",
+  twitterUrl: "https://x.com/Vikri3162",
+  linkedinUrl: "https://www.linkedin.com/in/vikri-ardiansyah/",
+  supportMeUrl: "https://saweria.co/pkri",
+  supportEmail: "vikriardiansyah3162@gmail.com",
+} as const;
+
 export const STICKO_META = {
   creator: "pkri",
 } as const;

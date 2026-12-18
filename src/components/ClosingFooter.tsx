@@ -11,8 +11,7 @@ import {
   FaWhatsapp,
   FaXTwitter,
 } from "react-icons/fa6";
-import { STICKO_LINKS, STICKO_META } from "@/src/data/sticko";
-import type { CreatorLinks } from "@/src/lib/creator-links";
+import { CREATOR_LINKS, STICKO_LINKS, STICKO_META } from "@/src/data/sticko";
 import { FooterSupportCard } from "@/src/components/FooterSupportCard";
 import { WebGLStudioShader } from "@/src/components/motion/WebGLStudioShader";
 
@@ -30,47 +29,40 @@ const FOOTER_NAV_LINKS = [
   { label: "Panduan & FAQ", href: "#faq" },
 ] as const;
 
-interface ClosingFooterProps {
-  creatorLinks: CreatorLinks;
-}
+const SOCIAL_ACCOUNTS = [
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: CREATOR_LINKS.instagramUrl,
+    Icon: FaInstagram,
+  },
+  {
+    id: "tiktok",
+    label: "TikTok",
+    href: CREATOR_LINKS.tiktokUrl,
+    Icon: FaTiktok,
+  },
+  {
+    id: "x",
+    label: "X (Twitter)",
+    href: CREATOR_LINKS.twitterUrl,
+    Icon: FaXTwitter,
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    href: CREATOR_LINKS.facebookUrl,
+    Icon: FaFacebookF,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: CREATOR_LINKS.linkedinUrl,
+    Icon: FaLinkedinIn,
+  },
+] as const;
 
-export function ClosingFooter({ creatorLinks }: ClosingFooterProps) {
-  const socialAccounts = [
-    {
-      id: "instagram",
-      label: "Instagram",
-      href: creatorLinks.instagramUrl,
-      Icon: FaInstagram,
-    },
-    {
-      id: "tiktok",
-      label: "TikTok",
-      href: creatorLinks.tiktokUrl,
-      Icon: FaTiktok,
-    },
-    {
-      id: "x",
-      label: "X (Twitter)",
-      href: creatorLinks.twitterUrl,
-      Icon: FaXTwitter,
-    },
-    {
-      id: "facebook",
-      label: "Facebook",
-      href: creatorLinks.facebookUrl,
-      Icon: FaFacebookF,
-    },
-    {
-      id: "linkedin",
-      label: "LinkedIn",
-      href: creatorLinks.linkedinUrl,
-      Icon: FaLinkedinIn,
-    },
-  ].filter((item): item is typeof item & { href: string } => Boolean(item.href));
-
-  const hasSupportCard = Boolean(
-    creatorLinks.supportMeUrl || creatorLinks.supportEmail
-  );
+export function ClosingFooter() {
 
   return (
     <footer
@@ -140,13 +132,7 @@ export function ClosingFooter({ creatorLinks }: ClosingFooterProps) {
       <div className="relative z-10 mx-auto w-full max-w-[1220px] px-6 py-10 md:px-10 md:py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-6 xl:gap-10">
           {/* Column 1: Bare Transparent Brand Mark + Tactile Social Media Dock */}
-          <div
-            className={
-              hasSupportCard
-                ? "md:col-span-6 lg:col-span-4"
-                : "md:col-span-4 lg:col-span-5"
-            }
-          >
+          <div className="md:col-span-6 lg:col-span-4">
             <div className="flex items-center gap-2.5">
               <span className="relative flex h-9 w-9 items-center justify-center rounded-none border-0 bg-transparent">
                 <Image
@@ -168,38 +154,30 @@ export function ClosingFooter({ creatorLinks }: ClosingFooterProps) {
               paket stiker langsung dari perangkat Android.
             </p>
 
-            {socialAccounts.length > 0 && (
-              <div className="mt-5">
-                <p className="text-[11px] font-semibold tracking-wider text-[#A1A1AA] uppercase">
-                  Sosial Media
-                </p>
-                <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                  {socialAccounts.map(({ id, label, href, Icon }) => (
-                    <a
-                      key={id}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      title={label}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-[7px] border border-white/12 bg-white/[0.03] text-[#D4D4D8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8F900]/70 hover:bg-[#C8F900]/10 hover:text-[#C8F900] active:scale-[0.96]"
-                    >
-                      <Icon className="h-[17px] w-[17px]" aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
+            <div className="mt-5">
+              <p className="text-[11px] font-semibold tracking-wider text-[#A1A1AA] uppercase">
+                Sosial Media
+              </p>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                {SOCIAL_ACCOUNTS.map(({ id, label, href, Icon }) => (
+                  <a
+                    key={id}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-[7px] border border-white/12 bg-white/[0.03] text-[#D4D4D8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C8F900]/70 hover:bg-[#C8F900]/10 hover:text-[#C8F900] active:scale-[0.96]"
+                  >
+                    <Icon className="h-[17px] w-[17px]" aria-hidden="true" />
+                  </a>
+                ))}
               </div>
-            )}
+            </div>
           </div>
 
           {/* Column 2: Official Product Releases & WhatsApp Community */}
-          <div
-            className={
-              hasSupportCard
-                ? "md:order-3 md:col-span-6 lg:order-2 lg:col-span-3"
-                : "md:col-span-5 lg:col-span-4"
-            }
-          >
+          <div className="md:order-3 md:col-span-6 lg:order-2 lg:col-span-3">
             <p className="text-xs font-semibold tracking-wider text-[#A1A1AA] uppercase">
               Rilis &amp; Komunitas
             </p>
@@ -262,13 +240,7 @@ export function ClosingFooter({ creatorLinks }: ClosingFooterProps) {
           </div>
 
           {/* Column 3: Page Sections */}
-          <div
-            className={
-              hasSupportCard
-                ? "md:order-4 md:col-span-6 lg:order-3 lg:col-span-2"
-                : "md:col-span-3"
-            }
-          >
+          <div className="md:order-4 md:col-span-6 lg:order-3 lg:col-span-2">
             <p className="text-xs font-semibold tracking-wider text-[#A1A1AA] uppercase">
               Navigasi
             </p>
@@ -287,14 +259,12 @@ export function ClosingFooter({ creatorLinks }: ClosingFooterProps) {
           </div>
 
           {/* Column 4: Creator Support & Direct Email Micro-Card */}
-          {hasSupportCard && (
-            <div className="md:order-2 md:col-span-6 lg:order-4 lg:col-span-3">
-              <FooterSupportCard
-                supportMeUrl={creatorLinks.supportMeUrl}
-                supportEmail={creatorLinks.supportEmail}
-              />
-            </div>
-          )}
+          <div className="md:order-2 md:col-span-6 lg:order-4 lg:col-span-3">
+            <FooterSupportCard
+              supportMeUrl={CREATOR_LINKS.supportMeUrl}
+              supportEmail={CREATOR_LINKS.supportEmail}
+            />
+          </div>
         </div>
 
         {/* Bottom Copyright Line */}
