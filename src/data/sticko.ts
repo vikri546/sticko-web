@@ -4,7 +4,6 @@ export const STICKO_LINKS = {
   githubReleases: "https://github.com/vikri546/sticko/releases/latest",
   whatsappChannel: "https://whatsapp.com/channel/0029VbAljqF90x2s4eNaCk0A",
   whatsappChatbot: "https://wa.me/6285165569106?text=!menu",
-  tiktok: "https://www.tiktok.com/@user.pkri",
 } as const;
 
 export const STICKO_META = {

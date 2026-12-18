@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
   ),
-  title: "Sticko — Studio Stiker WhatsApp Gratis untuk Android",
+  title: "Sticko - Studio Stiker WhatsApp Gratis",
   description:
     "Buat, kurasi, dan sinkronkan stiker WhatsApp statis, animasi GIF, audio MP4, hingga teks Brat 1:1 dalam satu aplikasi Android gratis buatan pkri.",
   icons: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/brand/sticko-v2-mark.png", type: "image/png" }],
   },
   openGraph: {
-    title: "Sticko — Studio Stiker WhatsApp untuk Android",
+    title: "Sticko - Studio Stiker WhatsApp Gratis",
     description:
       "4 format stiker (Statis, Animasi, Audio, Brat), paket kurasi developer, 16 kategori bawaan, Backup ZIP lokal, dan 1-ketuk sinkron ke WhatsApp.",
     type: "website",
