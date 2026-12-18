@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage), var(--font-jakarta), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #FFFFFF;
+  --color-mist: #F8F8F6;
+  --color-carbon: #09090B;
+  --color-hairline: #E6E6E2;
+  --color-slate-ink: #52525B;
+  --color-emerald-sticko: #16A34A;
+  --color-acid-lime: #C8F900;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FFFFFF;
+  color: #09090B;
+  overflow-x: clip;
+}
+
+/* Audio equalizer bars for Audio format workbench */
+@keyframes eqPulse {
+  0%,
+  100% {
+    transform: scaleY(0.22);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  animation: eqPulse var(--eq-dur, 1.1s) ease-in-out var(--eq-delay, 0s) infinite;
+}
+
+.eq-bar.is-paused {
+  animation-play-state: paused;
+}
+
+/* Crisp keyboard focus indicator */
+:focus-visible {
+  outline: 2px solid #16A34A;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .eq-bar {
+    animation: none !important;
+  }
 }
