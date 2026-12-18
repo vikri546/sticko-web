@@ -30,8 +30,9 @@ export const metadata: Metadata = {
   description:
     "Buat, kurasi, dan sinkronkan stiker WhatsApp statis, animasi GIF, audio MP4, hingga teks Brat 1:1 dalam satu aplikasi Android gratis buatan pkri.",
   icons: {
-    icon: "/brand/sticko-v2-mark.png",
-    apple: "/brand/sticko-v2.png",
+    icon: [{ url: "/brand/sticko-v2-mark.png", type: "image/png" }],
+    shortcut: [{ url: "/brand/sticko-v2-mark.png", type: "image/png" }],
+    apple: [{ url: "/brand/sticko-v2-mark.png", type: "image/png" }],
   },
   openGraph: {
     title: "Sticko — Studio Stiker WhatsApp untuk Android",

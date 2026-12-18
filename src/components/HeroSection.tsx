@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { FaAndroid, FaApple } from "react-icons/fa6";
 import { STICKO_LINKS } from "@/src/data/sticko";
+import {
+  VERIFIED_RELEASES_SNAPSHOT,
+  type ReleaseStatsPayload,
+} from "@/src/lib/releases";
 import { StickerTile } from "@/src/components/motion/StickerTile";
 import { WebGLStudioShader } from "@/src/components/motion/WebGLStudioShader";
 
@@ -40,6 +44,56 @@ const HERO_FORMAT_ROWS = [
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const [downloadStats, setDownloadStats] = useState<
+    Pick<
+      ReleaseStatsPayload,
+      "totalDownloads" | "nextMilestone" | "milestoneProgress"
+    >
+  >({
+    totalDownloads: VERIFIED_RELEASES_SNAPSHOT.totalDownloads,
+    nextMilestone: VERIFIED_RELEASES_SNAPSHOT.nextMilestone,
+    milestoneProgress: VERIFIED_RELEASES_SNAPSHOT.milestoneProgress,
+  });
+
+  useEffect(() => {
+    let active = true;
+
+    const refreshDownloads = async () => {
+      if (document.visibilityState !== "visible") return;
+      try {
+        const res = await fetch("/api/releases", { cache: "no-store" });
+        if (!res.ok) return;
+        const payload = (await res.json()) as ReleaseStatsPayload;
+        if (active && typeof payload?.totalDownloads === "number") {
+          setDownloadStats({
+            totalDownloads: payload.totalDownloads,
+            nextMilestone: payload.nextMilestone,
+            milestoneProgress: payload.milestoneProgress,
+          });
+        }
+      } catch {
+        // Keep last verified count silently when offline
+      }
+    };
+
+    void refreshDownloads();
+    const intervalId = window.setInterval(() => {
+      void refreshDownloads();
+    }, 60_000);
+
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") {
+        void refreshDownloads();
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -151,7 +205,17 @@ export function HeroSection() {
 
           <p
             data-hero-enter
-            className="mt-3.5 text-xs font-medium text-[#71717A]"
+            aria-live="polite"
+            className="mt-3 text-center text-[13px] font-semibold text-[#15803D] tabular-nums"
+          >
+            {downloadStats.totalDownloads.toLocaleString("id-ID")} kali diunduh ·{" "}
+            {downloadStats.milestoneProgress}% menuju{" "}
+            {downloadStats.nextMilestone.toLocaleString("id-ID")} unduhan
+          </p>
+
+          <p
+            data-hero-enter
+            className="mt-1.5 text-xs font-medium text-[#71717A]"
           >
             Gratis tanpa login · 4 format paket · 16 kategori bawaan · Backup ZIP lokal
           </p>
@@ -160,7 +224,7 @@ export function HeroSection() {
         {/* Full-Width 3-Zone Architectural Product Showcase Stage */}
         <div
           data-hero-stage
-          className="mt-7 grid grid-cols-1 overflow-hidden rounded-[7px] border border-[#E6E6E2] bg-[#F8F8F6] md:grid-cols-12 lg:mt-7 lg:h-[396px] lg:grid-cols-[296px_1fr_316px] xl:grid-cols-[316px_1fr_360px]"
+          className="mt-6 grid grid-cols-1 overflow-hidden rounded-[7px] border border-[#E6E6E2] bg-[#F8F8F6] md:grid-cols-12 lg:mt-6 lg:h-[396px] lg:grid-cols-[296px_1fr_316px] xl:grid-cols-[316px_1fr_360px]"
         >
           {/* Left Zone: Real 2x2 Borderless Sticker Grid + 1-Tap Sync Status */}
           <div className="hidden flex-col justify-between border-r border-[#E6E6E2] p-5 md:col-span-5 md:flex lg:col-span-1">
